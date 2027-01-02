@@ -1,0 +1,42 @@
+com.yourorg.jsonlog
+├── Logger.java                  <-- Keep core public API at the root!
+├── LoggerFactory.java
+├── Level.java
+├── LogEventBuilder.java
+├── MDC.java
+│
+├── core/                        <-- Internal engine & lifecycle
+│   ├── LoggerContext.java
+│   ├── DefaultLogger.java
+│   ├── MutableLogEvent.java
+│   └── Lifecycle.java
+│
+├── appender/                    <-- Output destinations (singular is standard in Java)
+│   ├── Appender.java
+│   ├── AbstractAppender.java
+│   ├── ConsoleAppender.java
+│   ├── SocketAppender.java
+│   ├── AsyncAppender.java
+│   └── rolling/                 <-- Sub-package keeps rolling policies self-contained
+│       ├── RollingFileAppender.java
+│       ├── TriggeringPolicy.java
+│       ├── SizeBasedTriggeringPolicy.java
+│       ├── TimeBasedTriggeringPolicy.java
+│       └── RolloverStrategy.java
+│
+├── encoder/                     <-- JSON serialization & buffer writing
+│   ├── JsonEncoder.java
+│   ├── DirectJsonWriter.java
+│   └── MessageFormatter.java    <-- Handles "{}" placeholder interpolation
+│
+├── filter/                      <-- Filtering pipeline
+│   ├── Filter.java
+│   └── TurboFilter.java
+│
+├── config/                      <-- Programmatic/file setup
+│   └── Configurator.java
+│
+└── slf4j/                       <-- (Or in a separate Maven/Gradle module later)
+    ├── JsonLogServiceProvider.java
+    ├── Slf4jLoggerAdapter.java
+    └── Slf4jLoggerFactory.java
