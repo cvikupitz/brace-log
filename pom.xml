@@ -1,0 +1,515 @@
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <groupId>dev.cv.bracelog</groupId>
+    <artifactId>brace-log</artifactId>
+    <version>1.0.0-SNAPSHOT</version>
+    <packaging>pom</packaging>
+
+    <name>brace-log</name>
+    <url>http://maven.apache.org</url>
+    <modules>
+        <module>brace-log-core</module>
+        <module>brace-log-spi</module>
+    </modules>
+
+    <properties>
+        <!-- Project Metadata -->
+        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+        <project.reporting.outputEncoding>UTF-8</project.reporting.outputEncoding>
+        <java.version>21</java.version>
+        <maven.compiler.source>${java.version}</maven.compiler.source>
+        <maven.compiler.target>${java.version}</maven.compiler.target>
+        <maven.compiler.release>${java.version}</maven.compiler.release>
+        <maven.test.skip>false</maven.test.skip>
+        <timestamp>${maven.build.timestamp}</timestamp>
+        <maven.build.timestamp.format>yyyy-MM-dd'T'HH:mm:ss'Z'</maven.build.timestamp.format>
+
+        <!--
+            =========================================== Maven Javadoc Plugin ===========================================
+            These are the default configurations set in this parent BOM, but you may override any below properties in
+            your project's child POM if any of these default properties are not desired or applicable to the project.
+            Please refer to the below link for more documentation on configuring the javadoc plugin:
+            https://maven.apache.org/plugins/maven-javadoc-plugin/javadoc-mojo.html
+        -->
+        <!-- Set this to true to skip the Javadoc generation step entirely, or false to run. -->
+        <maven-javadoc.skip>false</maven-javadoc.skip>
+        <!-- Set this to true to fail the build if any Javadoc warnings are found, or false to warn only and allow the
+            build to proceed. -->
+        <maven-javadoc.failOnWarning>false</maven-javadoc.failOnWarning>
+        <!-- Set this to true to fail the build if any Javadoc errors are found, or false to warn only and allow the
+            build to proceed. -->
+        <maven-javadoc.failOnError>true</maven-javadoc.failOnError>
+        <!-- Enables recommended checks for problems in documentation comments. See link for more information on
+            possible parameters and their respective functions:
+            https://docs.oracle.com/en/java/javase/17/docs/specs/man/javadoc.html#additional-options-provided-by-the-standard-doclet -->
+        <maven-javadoc.docLintOptions />
+        <!-- Set this to true to output the Javadoc generation process to the console, or false to run silently. -->
+        <maven-javadoc.verbose>false</maven-javadoc.verbose>
+        <!-- A comma-separated list of packages to exclude from Javadoc generation. If left empty, no packages will be
+            excluded by default. Override this property in your project's child POM if you want to exclude specific
+            packages from Javadoc generation. -->
+        <maven-javadoc.excludePackages />
+        <!-- A comma-separated list of source files to exclude from Javadoc generation. If left empty, no source files
+            will be excluded by default. You can use this property to exclude specific classes when you do not wish to
+            exclude the package they reside under entirely. Override this property in your project's child POM if you
+            want to exclude specific source files from Javadoc generation. -->
+        <maven-javadoc.excludeSourceFiles />
+
+        <!--
+            ============================================ JaCoCo Plugin ============================================
+            These are the default configurations set in this parent BOM, but you may override any below properties in
+            your project's child POM if any of these default properties are not desired or applicable to the project.
+            Please refer to the below link for more documentation on configuring the jacoco plugin:
+            https://www.eclemma.org/jacoco/trunk/doc/maven.html
+        -->
+        <!-- Set this to true to skip the test coverage reporting and rule validation entirely, or false otherwise. -->
+        <jacoco.skip>false</jacoco.skip>
+        <!-- This property sets the location of the JaCoCo data execution file. Unless you have a specialized
+            environment or use case, this shouldn't require overriding. -->
+        <jacoco.dataFile>${project.build.directory}/jacoco.exec</jacoco.dataFile>
+        <!-- Set this to true to fail the build if any JaCoCo rule violations are found, or false to warn only and allow
+            the build to proceed. -->
+        <jacoco.haltOnFailure>true</jacoco.haltOnFailure>
+        <!-- A comma-separated list of inclusion patterns for classes to be included in the JaCoCo coverage report. If
+            left empty, all classes will be included by default. Override this property in your project's child POM
+            if you want to include only specific classes in the coverage report. -->
+        <jacoco.includes />
+        <!-- A comma-separated list of exclusion patterns for classes to be excluded from the JaCoCo coverage report. If
+            left empty, no classes will be excluded by default. Override this property in your project's child POM if
+            you want to exclude specific classes from the coverage report. -->
+        <jacoco.excludes />
+        <!-- Set the minimum line coverage percentage required for the build to pass. If the actual line coverage is
+            below this threshold, then the validation will fail. This value can be represented as a decimal in the range
+            [0.0, 1.0] where additional decimal places add precision to the threshold, or can be represented as a
+            percentage value such as 1%, 80%, 75.5%, etc. Override this property in your project's child POM if you want
+            to set a different minimum line coverage requirement. -->
+        <jacoco.minimumLineCodeCoverage>90%</jacoco.minimumLineCodeCoverage>
+        <!-- Set the minimum branch coverage percentage required for the build to pass. If the actual branch coverage is
+            below this threshold, then the validation will fail. This value can be represented as a decimal in the range
+            [0.0, 1.0] where additional decimal places add precision to the threshold, or can be represented as a
+            percentage value such as 1%, 80%, 75.5%, etc. Override this property in your project's child POM if you want
+            to set a different minimum branch coverage requirement. -->
+        <jacoco.minimumBranchCodeCoverage>70%</jacoco.minimumBranchCodeCoverage>
+
+        <!--
+            ============================================ Checkstyle Plugin ============================================
+            These are the default configurations set in this parent BOM, but you may override any below properties in
+            your project's child POM if any of these default properties are not desired or applicable to the project.
+            Please refer to the below link for more documentation on configuring the checkstyle plugin:
+            https://maven.apache.org/plugins/maven-checkstyle-plugin/check-mojo.html
+        -->
+        <!-- Set to true to skip the checkstyle validation step entirely, or false to run checkstyle validation. -->
+        <checkstyle.skip>false</checkstyle.skip>
+        <!-- Set to true to output checkstyle violations to the console, or false to run silently. -->
+        <checkstyle.consoleOutput>true</checkstyle.consoleOutput>
+        <!-- Set to true to fail the build if any checkstyle errors occur, or false to warn only and allow the build to
+            proceed. -->
+        <checkstyle.failsOnError>true</checkstyle.failsOnError>
+        <!-- Set to true to fail the build if any checkstyle violations are found, or false to warn only and allow the
+            build to proceed. -->
+        <checkstyle.failOnViolation>true</checkstyle.failOnViolation>
+        <!-- Set the highest logging severity level for any reported checkstyle violations. Can be one of:
+            [error, warning, info] -->
+        <checkstyle.violationSeverity>error</checkstyle.violationSeverity>
+        <!-- Set to true to exclude all generated sources from checkstyle validation, or false to include them. -->
+        <checkstyle.excludeGeneratedSources>true</checkstyle.excludeGeneratedSources>
+        <!-- Set to true to include test source directories in checkstyle validation, or false to exclude them. -->
+        <checkstyle.includeTestSourceDirectory>true</checkstyle.includeTestSourceDirectory>
+        <!-- Set the location of the checkstyle suppressions file (path from the root project directory included if
+            needed), or leave empty if no suppression file is present/needed. A suppressions file includes a list of
+            rules to ignore for specific files (and optionally line numbers). For syntax on how to write a suppressions
+            file, please refer to the checkstyle documentation:
+            https://checkstyle.sourceforge.io/filters/suppressionfilter.html -->
+        <checkstyle.suppressionsLocation />
+
+        <!--
+            =============================================== FMT Plugin ===============================================
+            These are the default configurations set in this parent BOM, but you may override any below properties in
+            your project's child POM if any of these default properties are not desired or applicable to the project.
+            Please refer to the below link for more documentation on configuring the fmt plugin:
+            https://github.com/spotify/fmt-maven-plugin
+        -->
+        <!-- Set true to skip the fmt plugin phase entirely, or false to run. -->
+        <fmt.skip>false</fmt.skip>
+        <!-- Sets the source directory for the fmt plugin to scan, default is src/main/java. -->
+        <fmt.sourceDirectory>src/main/java</fmt.sourceDirectory>
+        <!-- Sets the test source directory for the fmt plugin to scan, default is src/test/java. -->
+        <fmt.testSourceDirectory>src/test/java</fmt.testSourceDirectory>
+        <!-- Set true to print a line for every file that is being formatted, or false to run silently. -->
+        <fmt.verbose>false</fmt.verbose>
+        <!-- Represents the pattern that filters files to format. -->
+        <fmt.filesNamePattern>.*\.java</fmt.filesNamePattern>
+
+        <!--
+            ============================================= SpotBugs Plugin =============================================
+            These are the default configurations set in this parent BOM, but you may override any below properties in
+            your project's child POM if any of these default properties are not desired or applicable to the project.
+            Please refer to the below link for more documentation on configuring the spotbugs plugin:
+            https://spotbugs.readthedocs.io/en/stable/maven.html
+        -->
+        <!-- Set to true to skip the spotbugs analysis entirely, or false to run. -->
+        <spotbugs.skip>false</spotbugs.skip>
+        <!-- The level of scrutiny that the analysis will run at. The higher the level specified, the more thorough the
+            report will be and the more issues that may be uncovered at the cost of a longer running process. Can be one
+            of: [Min, Less, Default, More, Max] -->
+        <spotbugs.effort>More</spotbugs.effort>
+        <!-- The threshold for bug reporting sensitivity. That is, this will be the highest severity rating of bugs that
+            will appear on the report (if any), while all other bugs with a severity rating below this are not reported.
+            Can be one of: [High, Medium, Low, Ignore] -->
+        <spotbugs.threshold>Medium</spotbugs.threshold>
+        <!-- Set to true to fail the build if any bugs are found in the process, or false to warn only and allow the
+            build to proceed. -->
+        <spotbugs.failOnError>true</spotbugs.failOnError>
+        <!-- The timeout (in milliseconds) for the spotbugs analysis process to run. If the analysis takes longer than
+            this timeout, it will be terminated and the build will fail. Set this higher for more thorough scans. -->
+        <spotbugs.runTimeoutMillis>300000</spotbugs.runTimeoutMillis>
+        <!-- Path to an XML file (from the root project directory) specifying bug rules or patterns to include during
+            scanning. If omitted, all rules will be included by default. This is useful for limiting the scope of the
+            scan to only certain types of bugs or issues that are relevant to the project. -->
+        <spotbugs.includeFilterFile />
+        <!-- Path to an XML file (from the root project directory) specifying bug rules or patterns to exclude during
+            scanning. If omitted, no rules will be excluded by default. This is useful for ignoring certain types of
+            bugs or issues that are known to be false positives or not relevant to the project. -->
+        <spotbugs.excludeFilterFile />
+        <!-- A comma-separated list that restricts analysis to specific packages or classes (e.g., com.mycompany.app.*).
+            Leave this omitted to analyze all packages and classes by default. -->
+        <spotbugs.onlyAnalyze />
+        <!-- Set the maximum heap size (in MB) for the SpotBugs analysis process. If the analysis requires more memory
+            than this limit, it may fail or be terminated. Increase this value if you encounter out-of-memory errors
+            during analysis. A higher allocation may be required for bigger projects or more thorough scanning. -->
+        <spotbugs.maxHeapMb>512</spotbugs.maxHeapMb>
+
+        <!--
+            ======================================== Maven Enforcer Plugin ========================================
+            These are the default configurations set in this parent BOM, but you may override any below properties in
+            your project's child POM if any of these default properties are not desired or applicable to the project.
+            Please refer to the below link for more documentation on configuring the enforcer plugin:
+            https://maven.apache.org/enforcer/enforcer-rules/index.html
+        -->
+        <!-- Set true to skip the enforcer check entirely, or false to run. -->
+        <enforcer.skip>false</enforcer.skip>
+        <!-- Set this to true to fail the build if any enforcer violations are found, or false to warn only and allow
+            the build to proceed. -->
+        <enforcer.fail>true</enforcer.fail>
+        <!-- Set this to true 'fail-fast', that is, report the failure on the first enforcer violation found, or false
+            to continue checking all rules and report all errors at completion. -->
+        <enforcer.failFast>false</enforcer.failFast>
+        <!-- The list of rules, by name, to skip (as comma-separated list). -->
+        <enforcer.skipRules />
+
+        <!-- Maven Plugin Versions -->
+        <maven-surefire-plugin.version>3.6.1</maven-surefire-plugin.version>
+        <jacoco-maven-plugin.version>0.8.16</jacoco-maven-plugin.version>
+        <maven-release-plugin.version>3.3.1</maven-release-plugin.version>
+        <maven-checkstyle-plugin.version>3.6.0</maven-checkstyle-plugin.version>
+        <checkstyle.version>14.5.0</checkstyle.version>
+        <fmt-maven-plugin.version>2.29</fmt-maven-plugin.version>
+        <spotbugs-maven-plugin.version>4.10.5.0</spotbugs-maven-plugin.version>
+        <findsecbugs-plugin.version>1.14.0</findsecbugs-plugin.version>
+        <maven-enforcer-plugin.version>3.6.3</maven-enforcer-plugin.version>
+    </properties>
+
+    <dependencyManagement>
+        <dependencies>
+            <dependency>
+                <groupId>org.slf4j</groupId>
+                <artifactId>slf4j-api</artifactId>
+                <version>2.0.17</version>
+                <scope>compile</scope>
+            </dependency>
+            <dependency>
+                <groupId>junit</groupId>
+                <artifactId>junit</artifactId>
+                <version>3.8.1</version>
+                <scope>test</scope>
+            </dependency>
+        </dependencies>
+    </dependencyManagement>
+
+    <build>
+        <pluginManagement>
+            <plugins>
+                <!-- Maven release plugin for creating and publishing release builds. -->
+                <plugin>
+                    <groupId>org.apache.maven.plugins</groupId>
+                    <artifactId>maven-release-plugin</artifactId>
+                    <version>${maven-release-plugin.version}</version>
+                    <configuration>
+                        <localCheckout>true</localCheckout> <!-- must be true -->
+                        <autoVersionSubmodules>true</autoVersionSubmodules>
+                        <useReleaseProfile>false</useReleaseProfile>
+                    </configuration>
+                </plugin>
+                <!-- Maven plugin for attaching project source code to artifacts. -->
+                <plugin>
+                    <groupId>org.apache.maven.plugins</groupId>
+                    <artifactId>maven-source-plugin</artifactId>
+                    <executions>
+                        <execution>
+                            <id>attach-sources</id>
+                            <phase>verify</phase>
+                            <goals>
+                                <goal>jar-no-fork</goal>
+                            </goals>
+                        </execution>
+                    </executions>
+                </plugin>
+                <!-- Maven plugin for bundling and attaching Javadocs to artifacts -->
+                <plugin>
+                    <groupId>org.apache.maven.plugins</groupId>
+                    <artifactId>maven-javadoc-plugin</artifactId>
+                    <configuration>
+                        <skip>${maven-javadoc.skip}</skip>
+                        <failOnWarnings>false</failOnWarnings>
+                        <failOnError>true</failOnError>
+                        <sourceFileExcludes>${maven-javadoc.excludeSourceFiles}</sourceFileExcludes>
+                        <excludePackageNames>${maven-javadoc.excludePackages}</excludePackageNames>
+                    </configuration>
+                    <executions>
+                        <execution>
+                            <id>attach-javadocs</id>
+                            <goals>
+                                <goal>jar</goal>
+                            </goals>
+                        </execution>
+                    </executions>
+                </plugin>
+                <!-- Maven Surefire plugin for running unit tests. -->
+                <plugin>
+                    <groupId>org.apache.maven.plugins</groupId>
+                    <artifactId>maven-surefire-plugin</artifactId>
+                    <version>${maven-surefire-plugin.version}</version>
+                </plugin>
+                <!-- Plugin to generate test coverage reports. -->
+                <plugin>
+                    <groupId>org.jacoco</groupId>
+                    <artifactId>jacoco-maven-plugin</artifactId>
+                    <version>${jacoco-maven-plugin.version}</version>
+                    <configuration>
+                        <skip>${jacoco.skip}</skip>
+                        <haltOnFailure>true</haltOnFailure>
+                        <dataFile>${jacoco.dataFile}</dataFile>
+                        <includes>${jacoco.includes}</includes>
+                        <excludes>${jacoco.excludes}</excludes>
+                    </configuration>
+                    <executions>
+                        <!-- Goal 1: Prepares the JaCoCo runtime agent to track coverage. -->
+                        <execution>
+                            <id>prepare-jacoco-agent</id>
+                            <goals>
+                                <goal>prepare-agent</goal>
+                            </goals>
+                        </execution>
+                        <!-- Goal 2: Generates the test report after unit tests complete. -->
+                        <execution>
+                            <id>generate-test-coverage-report</id>
+                            <phase>test</phase>
+                            <goals>
+                                <goal>report</goal>
+                            </goals>
+                        </execution>
+                        <!-- Goal 3: Enforce code coverage requirement(s) are met -->
+                        <execution>
+                            <id>check-coverage-rules</id>
+                            <goals>
+                                <goal>check</goal>
+                            </goals>
+                            <configuration>
+                                <rules>
+                                    <rule>
+                                        <element>BUNDLE</element>
+                                        <limits>
+                                            <limit>
+                                                <counter>LINE</counter>
+                                                <value>COVEREDRATIO</value>
+                                                <minimum>${jacoco.minimumLineCodeCoverage}</minimum>
+                                            </limit>
+                                            <limit>
+                                                <counter>BRANCH</counter>
+                                                <value>COVEREDRATIO</value>
+                                                <minimum>${jacoco.minimumBranchCodeCoverage}</minimum>
+                                            </limit>
+                                        </limits>
+                                    </rule>
+                                </rules>
+                            </configuration>
+                        </execution>
+                    </executions>
+                </plugin>
+                <!-- Plugin used for validating the codebase that style conforms to defined Google style standard. Used
+                    to ensure code styling is consistent across all projects and developers. You can use this plugin and
+                    run `mvn checkstyle:check` to validate the codebase for any violations. -->
+                <plugin>
+                    <groupId>org.apache.maven.plugins</groupId>
+                    <artifactId>maven-checkstyle-plugin</artifactId>
+                    <version>${maven-checkstyle-plugin.version}</version>
+                    <configuration>
+                        <configLocation>google_checks.xml</configLocation>
+                        <skip>${checkstyle.skip}</skip>
+                        <consoleOutput>${checkstyle.consoleOutput}</consoleOutput>
+                        <failsOnError>${checkstyle.failsOnError}</failsOnError>
+                        <failOnViolation>${checkstyle.failOnViolation}</failOnViolation>
+                        <violationSeverity>${checkstyle.violationSeverity}</violationSeverity>
+                        <excludeGeneratedSources>${checkstyle.excludeGeneratedSources}</excludeGeneratedSources>
+                        <includeTestSourceDirectory>${checkstyle.includeTestSourceDirectory}
+                        </includeTestSourceDirectory>
+                        <suppressionsLocation>${checkstyle.suppressionsLocation}</suppressionsLocation>
+                    </configuration>
+                    <dependencies>
+                        <dependency>
+                            <groupId>com.puppycrawl.tools</groupId>
+                            <artifactId>checkstyle</artifactId>
+                            <version>${checkstyle.version}</version>
+                        </dependency>
+                    </dependencies>
+                    <executions>
+                        <execution>
+                            <goals>
+                                <goal>check</goal>
+                            </goals>
+                        </execution>
+                    </executions>
+                </plugin>
+                <!-- Plugin used for re-formatting codebase to conform to Google coding style standards. Used to ensure
+                    that code formatting is consistent across all projects and developers. You can use this plugin and
+                    run `mvn fmt:format` to reformat the codebase to correct (most of) the violations. -->
+                <plugin>
+                    <groupId>com.spotify.fmt</groupId>
+                    <artifactId>fmt-maven-plugin</artifactId>
+                    <version>${fmt-maven-plugin.version}</version>
+                    <configuration>
+                        <style>google</style>
+                        <skip>${fmt.skip}</skip>
+                        <verbose>${fmt.verbose}</verbose>
+                        <sourceDirectory>${fmt.sourceDirectory}</sourceDirectory>
+                        <testSourceDirectory>${fmt.testSourceDirectory}</testSourceDirectory>
+                        <filesNamePattern>${fmt.filesNamePattern}</filesNamePattern>
+                    </configuration>
+                    <executions>
+                        <execution>
+                            <goals>
+                                <goal>check</goal>
+                            </goals>
+                        </execution>
+                    </executions>
+                </plugin>
+                <!-- Plugin used for static code analysis to detect potential bugs, vulnerabilities, and code smells.
+                    Used to ensure that the codebase is free of common programming errors and security vulnerabilities.
+                    You can use this plugin and run `mvn spotbugs:check` to validate the codebase for any potential bugs
+                    or vulnerabilities. -->
+                <plugin>
+                    <groupId>com.github.spotbugs</groupId>
+                    <artifactId>spotbugs-maven-plugin</artifactId>
+                    <version>${spotbugs-maven-plugin.version}</version>
+                    <configuration>
+                        <skip>${spotbugs.skip}</skip>
+                        <effort>${spotbugs.effort}</effort>
+                        <threshold>${spotbugs.threshold}</threshold>
+                        <failOnError>${spotbugs.failOnError}</failOnError>
+                        <timeout>${spotbugs.runTimeoutMillis}</timeout>
+                        <includeFilterFile>${spotbugs.includeFilterFile}</includeFilterFile>
+                        <excludeFilterFile>${spotbugs.excludeFilterFile}</excludeFilterFile>
+                        <onlyAnalyze>${spotbugs.onlyAnalyze}</onlyAnalyze>
+                        <maxHeap>${spotbugs.maxHeapMb}</maxHeap>
+                        <plugins>
+                            <plugin>
+                                <groupId>com.h3xstream.findsecbugs</groupId>
+                                <artifactId>findsecbugs-plugin</artifactId>
+                                <version>${findsecbugs-plugin.version}</version>
+                            </plugin>
+                        </plugins>
+                    </configuration>
+                    <executions>
+                        <execution>
+                            <goals>
+                                <goal>check</goal>
+                            </goals>
+                        </execution>
+                    </executions>
+                </plugin>
+                <!-- The Maven enforcer rule plugin. This plugin enforces a set of rules are followed on the child POMs
+                    to ensure good practices and POM upkeep are maintained. Also contains rules for SHIELD scanning and
+                    reporting to ensure that the project is compliant with the SRE-defined list of supported libraries
+                    and dependencies, and that the project is using the correct versions of the GTP BOM and dependent
+                    versions. You can use this plugin and run `mvn enforcer:enforce` to validate the project for any
+                    violations. -->
+                <plugin>
+                    <groupId>org.apache.maven.plugins</groupId>
+                    <artifactId>maven-enforcer-plugin</artifactId>
+                    <version>${maven-enforcer-plugin.version}</version>
+                    <executions>
+                        <execution>
+                            <id>enforce-rules</id>
+                            <goals>
+                                <goal>enforce</goal>
+                            </goals>
+                            <configuration>
+                                <skip>${enforcer.skip}</skip>
+                                <fail>${enforcer.fail}</fail>
+                                <failFast>${enforcer.failFast}</failFast>
+                                <failIfNoRules>false</failIfNoRules>
+                                <rules>
+                                    <!-- Enforce same Java version across all projects -->
+                                    <requireJavaVersion>
+                                        <version>${java.version}</version>
+                                    </requireJavaVersion>
+                                    <!-- Bans any usage of Java that is not from a Walmart-approved vendor. -->
+                                    <requireJavaVendor>
+                                        <includes>
+                                            <include>Azul Systems, Inc.</include>
+                                        </includes>
+                                    </requireJavaVendor>
+                                    <!-- Bans any distribution management sections declared in child POMS. -->
+                                    <banDistributionManagement>
+                                        <allowSite>true</allowSite>
+                                    </banDistributionManagement>
+                                    <!-- Bans any repository sections declared in child POMS. -->
+                                    <requireNoRepositories />
+                                    <!-- Bans all duplicate dependencies in POMs to ensure clean and compact files. -->
+                                    <banDuplicatePomDependencyVersions />
+                                    <!-- Bans usage of dependencies using snapshot versions. -->
+                                    <requireReleaseDeps />
+                                    <!-- Ban any dynamic/ranged versions in dependencies requiring evaluation at
+                                        runtime. -->
+                                    <banDynamicVersions>
+                                        <allowRelease>true</allowRelease>
+                                        <allowLatest>true</allowLatest>
+                                    </banDynamicVersions>
+                                    <!-- Rule to generate a report on your dependency tree, flagging any unsupported
+                                        libraries, version mismatches, etc. -->
+                                </rules>
+                            </configuration>
+                        </execution>
+                    </executions>
+                </plugin>
+            </plugins>
+        </pluginManagement>
+
+        <!-- Common plugins -->
+        <!-- All inherited projects will automatically include these plugins by default. -->
+        <plugins>
+            <plugin>
+                <groupId>org.jacoco</groupId>
+                <artifactId>jacoco-maven-plugin</artifactId>
+            </plugin>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-checkstyle-plugin</artifactId>
+            </plugin>
+            <plugin>
+                <groupId>com.spotify.fmt</groupId>
+                <artifactId>fmt-maven-plugin</artifactId>
+            </plugin>
+            <plugin>
+                <groupId>com.github.spotbugs</groupId>
+                <artifactId>spotbugs-maven-plugin</artifactId>
+            </plugin>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-enforcer-plugin</artifactId>
+            </plugin>
+        </plugins>
+    </build>
+</project>
